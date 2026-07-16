@@ -1,0 +1,32 @@
+{
+  "name": "@wabot-dev/monitor",
+  "version": "1.0.0",
+  "description": "Read-only operational dashboard for bots built with @wabot-dev/framework",
+  "main": "./dist/entry.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --import=@yucacodes/ts --env-file=./.env ./src/_run_.ts",
+    "dev:watch": "node --import=@yucacodes/ts --env-file=./.env --watch --watch-preserve-output ./src/_run_.ts",
+    "build": "node ./node_modules/@wabot-dev/framework/dist/build/build.js",
+    "start": "node --import=@yucacodes/ts ./src/_run_.ts",
+    "start:bundle": "WABOT_BUNDLED=1 node ./dist/entry.js",
+    "fmt": "prettier --write .",
+    "fmt:check": "prettier --check .",
+    "tsc": "tsc --noEmit",
+    "test:unit": "node --import=@yucacodes/ts --env-file=./.env --test './src/**/*.unit.test.ts'",
+    "test:integration": "node --import=@yucacodes/ts --env-file=./.env --test './src/**/*.integration.test.ts'",
+    "test:eval": "node --import=@yucacodes/ts --env-file=./.env --test './src/**/*.eval.test.ts'",
+    "skills:sync": "wabot-skills sync"
+  },
+  "author": "wabot-dev",
+  "license": "ISC",
+  "dependencies": {
+    "@wabot-dev/framework": "1.0.2",
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "@swc/core": "^1.15.8",
+    "@types/ws": "^8.18.1",
+    "tsup": "^8.5.1"
+  }
+}

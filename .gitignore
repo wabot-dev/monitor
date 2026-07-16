@@ -1,0 +1,23 @@
+# deps / build
+node_modules
+/dist
+/.wabot
+*.tgz
+
+# secrets — NUNCA commitear
+.env
+.env.*
+!.env.example
+
+# tooling de agente local (no forma parte del proyecto público)
+.opencode/
+.claude/
+.agents/
+.codex/
+
+# planeación interna (cambios OpenSpec — quitar la línea para publicar el workflow)
+/openspec
+
+# OS / editor
+.DS_Store
+*.log
